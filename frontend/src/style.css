@@ -1,0 +1,245 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+#app { width: 100%; min-height: 100vh; }
+
+/* ====== Layout ====== */
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  background: #001529;
+  color: #fff;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.logo {
+  padding: 20px 16px;
+  font-size: 18px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+
+.menu-list { list-style: none; padding: 8px 0; }
+
+.menu-item { user-select: none; }
+
+.menu-folder {
+  display: flex; align-items: center;
+  padding: 10px 16px; cursor: pointer;
+  font-size: 14px; color: rgba(255,255,255,0.75);
+  transition: all 0.2s;
+}
+.menu-folder:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.menu-folder .icon { margin-right: 8px; font-size: 16px; }
+.menu-folder .arrow { margin-left: auto; font-size: 10px; }
+
+.menu-link {
+  display: flex; align-items: center;
+  padding: 10px 16px;
+  font-size: 14px; color: rgba(255,255,255,0.75);
+  text-decoration: none; transition: all 0.2s;
+}
+.menu-link:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.menu-link .icon { margin-right: 8px; font-size: 16px; }
+.menu-link.sub { padding-left: 48px; font-size: 13px; }
+
+.menu-item.active .menu-link,
+.menu-item.active .menu-folder { background: #1677ff; color: #fff; }
+
+/* ====== Main Content ====== */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  height: 48px; padding: 0 20px;
+  background: #fff; border-bottom: 1px solid #e8e8e8;
+  font-size: 14px;
+}
+
+.breadcrumb { color: #666; }
+
+.user-info { display: flex; align-items: center; gap: 12px; }
+
+.btn-logout {
+  border: 1px solid #d9d9d9; background: #fff;
+  padding: 4px 12px; border-radius: 4px;
+  cursor: pointer; font-size: 13px;
+}
+.btn-logout:hover { border-color: #ff4d4f; color: #ff4d4f; }
+
+.content { flex: 1; padding: 20px; overflow-y: auto; }
+
+.content h2 { margin-bottom: 16px; font-size: 20px; color: #1a1a1a; }
+
+/* ====== Toolbar ====== */
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 16px; align-items: center;
+}
+
+.input-sm {
+  padding: 6px 10px; border: 1px solid #d9d9d9;
+  border-radius: 6px; font-size: 13px; outline: none;
+  width: 150px;
+}
+.input-sm:focus { border-color: #1677ff; }
+
+/* ====== Buttons ====== */
+.btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+.btn-primary { background: #1677ff; color: #fff; }
+.btn-primary:hover { background: #4096ff; }
+.btn-danger { background: #ff4d4f; color: #fff; }
+.btn-danger:hover { background: #ff7875; }
+
+.btn-sm {
+  padding: 6px 16px; border: 1px solid #d9d9d9;
+  background: #fff; border-radius: 6px;
+  font-size: 13px; cursor: pointer;
+}
+.btn-sm:hover { border-color: #1677ff; color: #1677ff; }
+.btn-sm.btn-primary { background: #1677ff; border-color: #1677ff; color: #fff; }
+.btn-sm.btn-primary:hover { background: #4096ff; }
+.btn-sm.btn-success { background: #52c41a; border-color: #52c41a; color: #fff; }
+.btn-sm.btn-success:hover { background: #73d13d; }
+
+.btn-xs {
+  padding: 3px 8px; border: 1px solid #d9d9d9;
+  background: #fff; border-radius: 4px;
+  font-size: 12px; cursor: pointer; margin: 0 2px;
+}
+.btn-xs:hover { border-color: #1677ff; color: #1677ff; }
+.btn-xs.btn-danger-text { color: #ff4d4f; border-color: transparent; }
+.btn-xs.btn-danger-text:hover { background: #fff2f0; }
+
+/* ====== Tags ====== */
+.tag-success { color: #52c41a; font-weight: 500; }
+.tag-error { color: #ff4d4f; font-weight: 500; }
+
+/* ====== Table ====== */
+.data-table {
+  width: 100%; border-collapse: collapse;
+  background: #fff; border-radius: 8px; overflow: hidden;
+  font-size: 14px;
+}
+
+.data-table th {
+  background: #fafafa; padding: 12px 14px;
+  text-align: left; font-weight: 600; color: #333;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.data-table td {
+  padding: 10px 14px; border-bottom: 1px solid #f0f0f0;
+  color: #555;
+}
+
+.data-table tr:hover td { background: #fafafa; }
+
+.actions { white-space: nowrap; }
+
+/* ====== Pagination ====== */
+.pagination {
+  display: flex; justify-content: center; align-items: center;
+  gap: 16px; margin-top: 16px; font-size: 14px; color: #666;
+}
+.pagination button {
+  padding: 6px 14px; border: 1px solid #d9d9d9;
+  background: #fff; border-radius: 6px; cursor: pointer; font-size: 13px;
+}
+.pagination button:hover:not(:disabled) { border-color: #1677ff; color: #1677ff; }
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ====== Modal ====== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff; border-radius: 12px;
+  padding: 24px; width: 480px; max-height: 80vh; overflow-y: auto;
+}
+
+.modal.modal-sm { width: 400px; }
+
+.modal h3 { margin-bottom: 16px; font-size: 17px; }
+
+.modal-btns {
+  display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;
+}
+
+/* ====== Form ====== */
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 4px; font-size: 14px; color: #333; font-weight: 500; }
+.form-group input,
+.form-group select {
+  width: 100%; padding: 8px 12px;
+  border: 1px solid #d9d9d9; border-radius: 6px;
+  font-size: 14px; outline: none;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgba(22,119,255,0.1);
+}
+
+/* ====== Messages ====== */
+.msg { padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+.msg-error { background: #fff2f0; color: #ff4d4f; border: 1px solid #ffccc7; }
+.msg-success { background: #f6ffed; color: #52c41a; border: 1px solid #b7eb8f; }
+
+/* ====== Login/Register ====== */
+.auth-container {
+  max-width: 400px; margin: 80px auto;
+  padding: 40px; background: #fff;
+  border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.auth-container h1 { text-align: center; margin-bottom: 8px; font-size: 24px; color: #1a1a1a; }
+.auth-container .subtitle { text-align: center; margin-bottom: 32px; color: #999; font-size: 14px; }
+.link { text-align: center; margin-top: 16px; font-size: 14px; color: #666; }
+.link a { color: #1677ff; text-decoration: none; }
+.link a:hover { text-decoration: underline; }
+
+/* ====== Info Card ====== */
+.info-card {
+  background: #fafafa; border-radius: 8px; padding: 20px; margin-bottom: 24px;
+}
+.info-card p { margin-bottom: 10px; font-size: 14px; color: #333; }
+.info-card p:last-child { margin-bottom: 0; }
+.info-card span { font-weight: 600; color: #1677ff; }
+
+/* ====== Checkbox List ====== */
+.checkbox-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 0; font-size: 14px;
+}
+.checkbox-item input[type="checkbox"] { cursor: pointer; }
+
+.tree-check { max-height: 400px; overflow-y: auto; }
+
+/* ====== OperLog ====== */
+.btn-sm.btn-danger-outline {
+  color: #ff4d4f; border-color: #ff4d4f; background: #fff;
+  margin-left: auto;
+}
+.btn-sm.btn-danger-outline:hover { background: #fff2f0; }
+
+.mono-td { font-size: 12px; font-family: 'Consolas', 'Courier New', monospace; color: #888; }
+
+.param-text {
+  display: inline-block; max-width: 200px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  cursor: default; font-size: 12px; color: #888;
+}
+
+.error-text { color: #ff4d4f; cursor: default; font-size: 12px; }

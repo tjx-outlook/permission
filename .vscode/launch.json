@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-PermissionApplication<permission>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.saas.permission.PermissionApplication",
+            "projectName": "permission",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
