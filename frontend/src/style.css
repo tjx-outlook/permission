@@ -243,3 +243,34 @@ body {
 }
 
 .error-text { color: #ff4d4f; cursor: default; font-size: 12px; }
+
+/* ====== Ticket Shop ====== */
+.ticket-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px; margin-bottom: 24px;
+}
+
+.ticket-card {
+  background: #fff; border-radius: 12px; padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.ticket-card h3 { font-size: 17px; color: #1a1a1a; }
+
+.ticket-card .desc { font-size: 13px; color: #999; flex: 1; }
+
+.ticket-card .meta {
+  display: flex; justify-content: space-between; font-size: 13px; color: #666;
+}
+
+.ticket-card .meta b { color: #333; }
+
+.progress-bar {
+  height: 6px; background: #f0f0f0; border-radius: 3px; overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%; background: #1677ff; border-radius: 3px;
+  transition: width 0.3s; min-width: 0;
+}

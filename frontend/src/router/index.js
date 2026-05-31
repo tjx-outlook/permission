@@ -51,6 +51,12 @@ const routes = [
         name: 'TicketList',
         component: () => import('../views/ticket/TicketList.vue'),
         meta: { title: '票务管理', icon: 'ticket', perm: 'ticket:list' }
+      },
+      {
+        path: 'ticket/shop',
+        name: 'TicketShop',
+        component: () => import('../views/ticket/TicketShop.vue'),
+        meta: { title: '票务商城', icon: 'shopping' }
       }
     ]
   }

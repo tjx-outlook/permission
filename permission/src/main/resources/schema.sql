@@ -165,3 +165,26 @@ INSERT IGNORE INTO `menu` (`id`, `parent_id`, `menu_name`, `path`, `component`, 
 (21,20, '票务管理', '/ticket/manage','ticket/TicketList',  'ticket:list',  'C', 'ticket',     1);
 
 INSERT IGNORE INTO `role_menu` (`role_id`, `menu_id`) VALUES (1, 20), (1, 21);
+
+-- 票务商城菜单（普通用户可见）
+INSERT IGNORE INTO `menu` (`id`, `parent_id`, `menu_name`, `path`, `component`, `perms`, `type`, `icon`, `sort_order`) VALUES
+(22,20, '票务商城', '/ticket/shop',   'ticket/TicketShop', NULL,           'C', 'shopping',   2);
+
+INSERT IGNORE INTO `role_menu` (`role_id`, `menu_id`) VALUES (1, 22), (2, 20), (2, 22);
+
+-- ============================================================
+-- 订单表
+-- ============================================================
+CREATE TABLE IF NOT EXISTS `purchase_order` (
+    `id`          BIGINT       NOT NULL AUTO_INCREMENT COMMENT '主键',
+    `user_id`     BIGINT       NOT NULL COMMENT '用户ID',
+    `username`    VARCHAR(64)  NOT NULL COMMENT '用户名',
+    `ticket_id`   BIGINT       NOT NULL COMMENT '票种ID',
+    `ticket_name` VARCHAR(128) NOT NULL COMMENT '票种名称',
+    `price`       DECIMAL(10,2) NOT NULL COMMENT '价格',
+    `status`      VARCHAR(20)  NOT NULL DEFAULT 'SUCCESS' COMMENT '状态: SUCCESS/FAIL',
+    `create_time` DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_user_id` (`user_id`),
+    KEY `idx_ticket_id` (`ticket_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单表';

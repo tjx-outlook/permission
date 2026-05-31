@@ -67,3 +67,8 @@ export const addTicket = (data) => api.post('/admin/tickets', data)
 export const updateTicket = (id, data) => api.put(`/admin/tickets/${id}`, data)
 export const deleteTicket = (id) => api.delete(`/admin/tickets/${id}`)
 export const toggleTicketStatus = (id) => api.put(`/admin/tickets/${id}/status`)
+
+// ===== 抢票 =====
+export const getOnSaleTickets = () => api.get('/tickets/on-sale')
+export const buyTicket = (ticketId) => api.post(`/tickets/${ticketId}/buy`)
+export const getMyOrders = (params) => api.get('/orders/my', { params })
