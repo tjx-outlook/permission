@@ -172,6 +172,12 @@ INSERT IGNORE INTO `menu` (`id`, `parent_id`, `menu_name`, `path`, `component`, 
 
 INSERT IGNORE INTO `role_menu` (`role_id`, `menu_id`) VALUES (1, 22), (2, 20), (2, 22);
 
+-- 订单管理菜单（仅管理员可见）
+INSERT IGNORE INTO `menu` (`id`, `parent_id`, `menu_name`, `path`, `component`, `perms`, `type`, `icon`, `sort_order`) VALUES
+(23,20, '订单管理', '/ticket/order',   'order/OrderList',  'order:list',   'C', 'file-done',  3);
+
+INSERT IGNORE INTO `role_menu` (`role_id`, `menu_id`) VALUES (1, 23);
+
 -- ============================================================
 -- 订单表
 -- ============================================================
@@ -188,3 +194,13 @@ CREATE TABLE IF NOT EXISTS `purchase_order` (
     KEY `idx_user_id` (`user_id`),
     KEY `idx_ticket_id` (`ticket_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='订单表';
+
+-- ============================================================
+-- 测试数据
+-- ============================================================
+
+-- 3 个测试票种（供测试抢票用）
+INSERT IGNORE INTO `ticket` (`id`, `ticket_name`, `description`, `price`, `total_stock`, `remaining_stock`, `start_time`, `end_time`, `status`) VALUES
+(1, '周杰伦演唱会VIP票',   'VIP区前5排，含签名海报',   1880.00, 10, 10, '2025-01-01 00:00:00', '2027-12-31 23:59:59', 1),
+(2, '周杰伦演唱会普通票',   '看台区随机座位',           580.00,  50, 50, '2025-01-01 00:00:00', '2027-12-31 23:59:59', 1),
+(3, '音乐节早鸟票',         '限时优惠，先到先得',       280.00,  20, 20, '2025-01-01 00:00:00', '2027-12-31 23:59:59', 1);

@@ -274,3 +274,17 @@ body {
   height: 100%; background: #1677ff; border-radius: 3px;
   transition: width 0.3s; min-width: 0;
 }
+
+/* ====== Stats ====== */
+.stat-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #fff; border-radius: 10px; padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center;
+}
+
+.stat-num { font-size: 28px; font-weight: 700; color: #1677ff; }
+
+.stat-label { font-size: 13px; color: #999; margin-top: 4px; }
